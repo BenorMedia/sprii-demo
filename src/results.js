@@ -4,6 +4,8 @@
  * script can find its container and the form keeps the real page URL / cookies.
  */
 
+import { bleed } from "./bleed.js";
+
 const HS_LOAD_TIMEOUT = 9000;
 
 export function createResults(mount, o) {
@@ -34,6 +36,7 @@ export function createResults(mount, o) {
     "</div>";
   mount.appendChild(el);
 
+  const fit = o.bleed ? bleed(el, mount) : () => {};
   const q = (s) => el.querySelector(s);
   const side = q(".nc-res__side");
   const formBox = q(".nc-res__form");
@@ -114,6 +117,7 @@ export function createResults(mount, o) {
         .map(([v, s, c]) => '<div class="nc-res__stat"><p class="nc-res__v' + (c ? " ncc-or" : "") + '">' + v + '</p><p class="nc-res__s">' + s + "</p></div>")
         .join("");
       el.hidden = false;
+      fit();
       prefetch(); // safety net if "go live" never fired it
     },
     reveal() {

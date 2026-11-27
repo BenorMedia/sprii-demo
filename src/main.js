@@ -12,6 +12,7 @@
  *   data-form-text      text under the heading
  *   data-form-card-class  extra class(es) added to the form card, e.g. "nc-card_download ncc-box-shadow"
  *                         (lets a class that exists in the Webflow site style the card)
+ *   data-bleed          which parts stretch to the full viewport width: "results" (default) | "all" (also the simulator) | "none"
  *   data-scroll-offset  px to keep free at the top when scrolling (fixed navbar)
  *   data-assets         overrides the assets base URL (default: ../assets next to this script)
  */
@@ -20,6 +21,7 @@ import simHtml from "./sim.html";
 import resCss from "./results.css";
 import { initSim } from "./sim.js";
 import { createResults } from "./results.js";
+import { bleed } from "./bleed.js";
 import { DEFAULTS } from "./config.js";
 
 const SCRIPT = document.currentScript;
@@ -56,6 +58,8 @@ function boot() {
   root.innerHTML = "<style>" + simCss + "</style>" + simHtml;
   if (offset) host.style.setProperty("--nc-scroll-offset", offset + "px");
   mount.appendChild(host);
+  const bleedMode = d.bleed === "none" || d.bleed === "all" ? d.bleed : "results";
+  if (bleedMode === "all") bleed(host, mount)();
 
   let sim = null;
   const results = createResults(mount, {
@@ -67,6 +71,7 @@ function boot() {
     text: d.formText || DEFAULTS.formText,
     cardClass: (d.formCardClass || "").trim(),
     scrollOffset: offset,
+    bleed: bleedMode !== "none",
     onRestart: () => sim && sim.restart()
   });
 

@@ -21,11 +21,13 @@ See `embeds/webflow-embed.html`. In short: a Div Block with `data-nc-demo` and `
 | `data-form-mode` | no | `legacy` (default, `hbspt.forms.create` v2, same as sprii.io) or `new` (new form editor embed) |
 | `data-form-title` / `data-form-text` | no | Heading and text above the form |
 | `data-form-card-class` | no | Extra class(es) for the form card, e.g. `nc-card_download ncc-box-shadow`. Classes defined in the Webflow site then style the card |
+| `data-bleed` | no | Which parts stretch to the full viewport width even inside a Webflow container: `results` (default), `all` (also the simulator) or `none` |
 | `data-scroll-offset` | no | Pixels to keep free at the top when scrolling (fixed navbar height) |
 | `data-assets` | no | Overrides the assets base URL |
 
 Notes
 - The HubSpot form styles (inputs, button, consent, 2-column rows) are built in (`src/results.css`, scoped to the card, valid for any form ID). No extra CSS embed is needed.
+- Full-bleed needs ancestors without `overflow: hidden` (it would clip the stretched band).
 - Don't place the demo inside an element that has a CSS `transform`, `filter` or Webflow scroll animation: it would break the full-screen tour overlay (`position: fixed`).
 - Analytics: events are pushed to `window.dataLayer` as `sprii_sim_*` (including `sprii_sim_lead` when the HubSpot form is submitted).
 
