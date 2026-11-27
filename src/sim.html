@@ -1,0 +1,179 @@
+<section class="sim2" id="sim" aria-label="Sprii live shopping simulator">
+  <div class="w2">
+    <div class="sim-head">
+      <p class="eyebrow2">The simulator</p>
+      <h2>You’re running the show. <em>Live.</em></h2>
+      <p>Follow the cues. Everything you do shows up on your shoppers’ screens in real time.</p>
+    </div>
+
+    <div class="stage2">
+      <div class="stage-top">
+        <ol class="prog" id="steps">
+          <li data-step="1">1 · Go live</li>
+          <li data-step="2">2 · Sell in real time</li>
+          <li data-step="3">3 · Your results</li>
+        </ol>
+        <div class="stage-meta">
+          <span class="badge" id="liveBadge">Offline</span>
+          <span class="timer" id="timer" title="Show time, sped up">00:00</span>
+          <button type="button" class="icon-btn again-btn" aria-label="Restart the show"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+        </div>
+      </div>
+
+      <div class="colhead" aria-hidden="false">
+        <div class="ch"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><div><h3>Your Sprii Studio</h3><p>What you do as the host</p></div></div>
+        <div class="ch mid"><span class="ci or"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><div><h3>What shoppers see</h3><p>Live on every channel you picked</p></div></div>
+        <div class="ch"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><div><h3>Live results</h3><p>Viewers, orders and revenue as they happen</p></div></div>
+      </div>
+      <div class="cols" id="cols" data-mtab="studio">
+        <div class="col-l">
+          <div class="cue" id="coach" aria-live="polite">
+            <p class="k">Your next move</p>
+            <p class="coach-text" id="coachText"></p>
+            <button type="button" id="coachBtn" hidden></button>
+            <ul class="checklist" id="checklist" hidden>
+              <li data-task="pin">Pin all 3 products <span id="pinCount">0/3</span></li>
+              <li data-task="answer">Answer a viewer</li>
+              <li data-task="offer">Start a show offer</li>
+            </ul>
+          </div>
+
+          <div class="lpanel" id="pSetup">
+            <p class="lbl2">Channels</p>
+            <div class="chips" id="chanChips"></div>
+            <p class="hint">One stream goes out to every channel you pick.</p>
+            <p class="lbl2" style="margin-top:22px">Tonight’s products</p>
+            <ul class="rundown" id="rundown"></ul>
+          </div>
+
+          <div class="lpanel" id="pLive" hidden>
+            <p class="lbl2">Products · <span id="pinLbl">0 of 3 pinned</span></p>
+            <ul class="prodlist" id="prodList"></ul>
+            <div id="offerWrap" style="margin-top:14px" hidden></div>
+          </div>
+
+          <div class="lpanel" id="pResults" hidden>
+            <div class="done-card">
+              <p><b>Show complete.</b> Your results are below.</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button type="button" class="btn2 or" id="toResults" style="font-size:16px;padding:10px 18px">See your results</button>
+                <button type="button" class="btn2 again-btn" style="font-size:16px;padding:10px 18px;border-color:var(--text);color:var(--text);background:transparent">Run it again</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-c">
+          <p class="shop-lbl">What your shoppers see</p>
+          <div class="phone">
+          <div class="screen" id="screen">
+            <div class="scr ph-pre" id="phPre">
+              <video id="preVid" muted playsinline loop preload="auto"></video>
+              <div class="pre-dim"></div>
+              <div class="pre-in">
+                <div class="pre-brand"><span id="preTitle"></span><i>live</i></div>
+                <p class="pre-h">Starting<br>soon…</p>
+                <p class="pre-sub" id="preSub"></p>
+              </div>
+              <img class="pre-host" id="preHost" alt="">
+              <div class="pre-q" id="preQ"></div>
+              <span id="preMark" hidden></span>
+            </div>
+
+            <div class="scr" id="phLive" hidden>
+              <div class="video"><video id="liveVid" muted playsinline autoplay preload="auto"></video></div>
+              <div class="ph-top">
+                <span class="ph-live-b">LIVE</span>
+                <span class="ph-pill"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span id="phViewers">0</span></span>
+                <span class="sp"></span>
+                <span class="ph-pill" id="phChan">Website</span>
+              </div>
+              <div class="ov" id="phCard" hidden>
+                <div class="ov-img"><div id="pcThumb" style="width:100%;height:100%"></div><span class="ov-badge" id="pcBadge" hidden></span></div>
+                <div class="ov-card">
+                  <div style="min-width:0"><p class="pc-name" id="pcName"></p><p class="pc-price" id="pcPrice"></p></div>
+                  <span class="ov-cta" id="pcKw"></span>
+                </div>
+              </div>
+              <div class="ov-offer" id="phOffer" hidden>
+                <div class="oo-tile" id="ooTile"></div>
+                <div class="oo-card"><b id="ooHead"></b><span id="ooSub"></span></div>
+              </div>
+              <div class="ph-toast" id="phToast"></div>
+              <div class="ph-dm" id="phDM" hidden></div>
+              <div class="hearts" id="hearts"></div>
+              <ul class="ph-chat" id="phChat"></ul>
+              <div class="ph-pinned"><span class="av brand" id="pinAv"></span><div><b><span id="pinName"></span><span class="pin"><svg viewBox="0 0 24 24"><path d="M16 3l5 5-3 1-4 4 1 5-2 2-4-4-5 5-1-1 5-5-4-4 2-2 5 1 4-4z"/></svg> PINNED</span></b><span>Drop your questions here!</span></div></div>
+              <div class="ph-bar">
+                <span class="ph-input">Add a comment…</span>
+                <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-4-7.5L21 3v5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17" r=".5"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.3-9C1 8.5 3 5 6.5 5c2 0 3.5 1.2 4.5 2.6C12 6.2 13.5 5 15.5 5 19 5 21 8.5 21.3 12 19 16.4 12 21 12 21z"/></svg>
+              </div>
+              <div class="ph-wm"><span>Powered by</span><svg aria-label="Sprii" role="img" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1323.75 446.89"> <g> <g> <g> <g> <path fill="#fff" d="M565.16,253.3h41.73c-1.44,23.6,14.39,37.41,42.59,37.41c24.46,0,39.14-10.65,39.14-26.19 c0-44.89-120.87-6.62-120.87-85.76c0-40,31.08-63.89,79.14-63.89c52.38,0,84.03,28.49,78.85,71.37h-41.73 c3.45-23.6-11.22-37.12-37.99-37.12c-22.16,0-36.26,9.78-36.26,25.04c0,44.89,121.16,7.77,121.16,85.76 c0,40.58-32.23,65.04-82.31,65.04C595.37,324.96,561.7,297.04,565.16,253.3z"/> <path fill="#fff" d="M911.85,248.69c0,45.76-27.63,76.26-65.9,76.26c-21.58,0-38.28-9.5-48.92-25.9v79.14h-38.85V176.75h38.85 v21.58c10.65-16.4,27.34-25.9,48.63-25.9C884.22,172.43,911.85,202.94,911.85,248.69z M871.56,248.69 c0-25.61-15.25-42.59-37.41-42.59c-22.45,0-37.12,16.98-37.12,42.59s14.68,42.88,37.12,42.88 C856.31,291.57,871.56,274.31,871.56,248.69z"/> <path fill="#fff" d="M1057.99,217.04c0,11.51-2.88,23.31-7.77,33.09l-35.75,0c-2.13,0-3.49-2.26-2.51-4.14 c3.96-7.59,6.03-14.59,6.03-21.18c0-11.22-6.04-18.42-15.54-18.42c-14.1,0-24.46,16.98-24.46,43.46v70.79h-38.85V176.75h38.85 v24.46c7.48-18.13,21.58-28.78,40.29-28.78C1042.45,172.43,1057.99,190.27,1057.99,217.04z"/> <path fill="#fff" d="M1085.59,135.02c0-13.24,10.07-23.31,23.31-23.31c13.24,0,23.31,10.07,23.31,23.31 c0,13.24-10.07,23.31-23.31,23.31C1095.66,158.33,1085.59,148.26,1085.59,135.02z M1089.04,320.64V176.75h39.14v143.89H1089.04 z"/> <path fill="#fff" d="M1172.45,135.02c0-13.24,10.07-23.31,23.31-23.31c13.24,0,23.31,10.07,23.31,23.31 c0,13.24-10.07,23.31-23.31,23.31C1182.53,158.33,1172.45,148.26,1172.45,135.02z M1175.91,320.64V176.75h39.14v143.89H1175.91 z"/> </g> </g> <g> <g> <path fill="#fff" d="M376.35,180.12l-7.22-16.54c-1.01-2.31-3.53-3.56-5.98-2.97l-78.79,19.05c-5.08,1.23-8.58-4.97-4.92-8.69 l52.06-52.92c2.26-2.3,1.9-6.09-0.76-7.92L315.87,99.9c-2.08-1.43-4.88-1.16-6.65,0.64l-58.38,59.36 c-3.63,3.69-9.84,0.38-8.79-4.7l15.48-74.67c0.66-3.16-1.7-6.15-4.93-6.24l-18.04-0.55c-2.52-0.08-4.73,1.67-5.24,4.14 l-16.9,81.49c-1.05,5.07-8.07,5.65-9.93,0.81l-27.44-71.13c-1.16-3.01-4.76-4.24-7.53-2.58l-15.46,9.32 c-2.16,1.3-3.07,3.96-2.16,6.32l29.96,77.66c1.86,4.83-3.72,9.12-7.9,6.07l-61.45-44.79c-2.61-1.9-6.3-0.99-7.72,1.91 l-7.94,16.21c-1.11,2.26-0.43,5,1.6,6.48l67.21,48.99c4.18,3.05,1.82,9.68-3.36,9.38l-76.17-4.35 c-3.22-0.18-5.83,2.59-5.45,5.79l2.11,17.92c0.29,2.5,2.34,4.43,4.86,4.58l83.06,4.75c5.17,0.3,6.77,7.15,2.26,9.7 l-66.28,37.52c-2.81,1.59-3.5,5.33-1.45,7.82l11.48,13.93c1.6,1.94,4.37,2.46,6.57,1.22l72.49-41.04 c4.51-2.55,9.56,2.34,7.16,6.93l-35.33,67.46c-1.5,2.86-0.05,6.38,3.02,7.36l17.2,5.48c2.4,0.76,5.01-0.31,6.18-2.54l38.6-73.7 c2.4-4.59,9.31-3.22,9.77,1.94l6.86,76c0.29,3.21,3.41,5.39,6.53,4.55l17.42-4.71c2.43-0.66,4.04-2.97,3.82-5.48l-7.66-84.87 c-0.45-5.04,5.83-7.69,9.12-3.84l50.87,59.43c2.1,2.45,5.9,2.42,7.95-0.08l11.47-13.94c1.6-1.95,1.57-4.76-0.06-6.68 l-52.47-61.31c-3.45-4.03,0.65-10.02,5.65-8.28l70.59,24.6c3.05,1.06,6.32-0.88,6.83-4.07l2.9-17.82 c0.4-2.49-1.04-4.91-3.42-5.74l-78.63-27.4c-4.89-1.7-4.55-8.73,0.49-9.95l74.18-17.93 C375.95,186.49,377.65,183.08,376.35,180.12z M270.05,212.78c1.18,3.83,1.82,7.91,1.82,12.13c0,3.64-0.48,7.17-1.37,10.53 l-0.15,0.54c-2.11,7.55-6.32,14.23-11.96,19.35l-0.23,0.06l0.07,0.08c-5.65,5.07-12.71,8.58-20.52,9.9l-0.63,0.11 c-2.04,0.31-4.12,0.47-6.25,0.47c-5.77,0-11.25-1.19-16.23-3.34l-0.55-0.25c-7.05-3.16-13.05-8.25-17.32-14.61l-0.32-0.5 c-4.05-6.23-6.46-13.62-6.6-21.57l-0.02-0.65c0-0.04,0-0.09,0-0.13c0-8,2.3-15.46,6.26-21.77l0.24-0.38 c4.15-6.46,10.06-11.68,17.05-14.98l0.43-0.19c5.2-2.38,10.97-3.72,17.06-3.72c1.83,0,3.63,0.13,5.4,0.36l0.46,0.06 c7.66,1.1,14.64,4.3,20.33,9.02c0.25,0.21,0.49,0.43,0.74,0.64c5.58,4.85,9.83,11.18,12.15,18.38L270.05,212.78z"/> </g> <g> <path fill="#fff" d="M251.08,51.96c11.11,1.29,20.85-6.64,22.08-17.27c1.29-11.11-6.37-21.06-17.48-22.35 c-10.87-1.26-20.85,6.64-22.13,17.75C232.31,40.72,240.21,50.69,251.08,51.96z"/> <path fill="#fff" d="M340.76,89.59c12.33,10.03,32.31,2.88,32.68-16.67c0.03-1.55-0.22-3.1-0.76-4.55 c-6.15-16.66-25.54-18.22-34.96-6.64C330.97,70.02,332.27,82.68,340.76,89.59z"/> <path fill="#fff" d="M432.64,173.11c0.86-1.29,1.48-2.73,1.81-4.24c3.79-17.36-11.73-29.1-25.9-24.41 c-10.16,3.36-15.87,14.74-12.43,25.13C401.12,184.67,421.8,189.39,432.64,173.11z"/> <path fill="#fff" d="M423.77,252.29c-10.37-2.62-21.3,3.89-23.99,14.5c-3.9,15.41,11.02,30.51,28.9,22.6 c1.42-0.63,2.72-1.51,3.81-2.61C445.01,274.19,438.25,255.95,423.77,252.29z"/> <path fill="#fff" d="M378.58,351.45c-7.34-7.79-20.06-8.17-28.02-0.67c-8.14,7.67-8.35,20.22-1.01,28.01 c7.67,8.14,20.21,8.69,28.36,1.02C385.87,372.31,386.26,359.59,378.58,351.45z"/> <path fill="#fff" d="M263.88,395.14c-15.61,2.97-23.01,22.85-8.31,35.73c1.16,1.02,2.51,1.83,3.97,2.36 c16.72,6.05,30.4-7.79,27.61-22.46C285.15,400.25,274.63,393.1,263.88,395.14z"/> <path fill="#fff" d="M166.98,385.94c-14.76-5.89-31.69,6.91-26.2,25.68c0.43,1.49,1.14,2.89,2.08,4.12 c10.85,14.06,29.82,9.75,35.35-4.11C182.17,401.68,177.15,389.99,166.98,385.94z"/> <path fill="#fff" d="M54.32,333.66c-0.43,1.49-0.59,3.05-0.46,4.59c1.59,17.69,19.91,24.25,32.02,15.53 c8.68-6.25,10.73-18.81,4.33-27.69C80.94,313.18,59.78,314.88,54.32,333.66z"/> <path fill="#fff" d="M23.32,221.43c-1.16,1.02-2.14,2.25-2.85,3.63c-8.17,15.78,3.75,31.15,18.66,30.31 c10.68-0.6,19.16-10.1,18.54-21.02C56.77,218.47,38.02,208.54,23.32,221.43z"/> <path fill="#fff" d="M57.54,110.09c-1.53,0.24-3.02,0.75-4.36,1.53c-15.35,8.92-13.56,28.28-0.54,35.58 c9.33,5.23,21.58,1.79,26.94-7.76C87.35,125.57,76.87,107.1,57.54,110.09z"/> <path fill="#fff" d="M149.05,71.27c9.86-5.28,13.33-17.35,8.27-26.78c-5.28-9.86-17.25-13.66-27.11-8.37 c-9.65,5.17-13.33,17.35-8.04,27.21C127.22,72.76,139.4,76.44,149.05,71.27z"/> </g> </g> </g> </g> </svg> </div>
+            </div>
+
+            <div class="scr ph-end" id="phEnd" hidden>
+              <div class="end-bg" id="endBg"></div>
+              <div class="pre-dim"></div>
+              <div class="pre-in">
+                <div class="pre-brand"><span id="endBrand"></span><i>live</i></div>
+                <p class="pre-h">Thanks for<br>watching!</p>
+                <p class="pre-sub">The best moments from tonight stay shoppable on our website.</p>
+                <div class="pre-q">See you at the next show!</div>
+              </div>
+              <span id="endMark" hidden></span>
+            </div>
+
+            <div class="scr ph-count" id="phCount" hidden><span id="countN">3</span></div>
+          </div>
+        </div>
+          <div class="view-tabs" id="viewTabs" role="tablist" aria-label="View the show on"></div>
+          <p class="view-note" id="viewNote"></p>
+        </div>
+
+        <div class="mtabs" role="tablist" aria-label="Studio sections">
+          <button type="button" role="tab" data-mt="studio" aria-selected="true">Your Sprii Studio</button>
+          <button type="button" role="tab" data-mt="feed" aria-selected="false">Live results</button>
+        </div>
+
+        <div class="col-r" id="pStats">
+          <div class="stat2">
+            <div class="statbox big">
+              <p class="k" id="watchLbl">Watching now</p>
+              <p class="v" id="sWatch">0</p>
+              <div id="chanBars"></div>
+            </div>
+            <div class="statbox"><p class="k">Orders</p><p class="v" id="sOrders">0</p></div>
+            <div class="statbox rev"><p class="k">Revenue</p><p class="v" id="sRevenue">€0</p></div>
+          </div>
+          <div class="cmts">
+            <div class="ch sub"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><div><h3>Live comments</h3><p>Every channel in one feed</p></div><span class="cnt"><span id="sComments">0</span> comments</span></div>
+            <ul class="feed" id="feed"></ul>
+            <div class="question" id="question" hidden>
+              <p id="questionText"></p>
+              <button class="btn primary small" id="answerBtn">Answer on stream</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="fine2">Show time is sped up. Viewer names, comments and figures are illustrative.</p>
+  </div>
+</section>
+<div id="tour" hidden>
+  <div class="tour-dim" id="tourDim"></div>
+  <div id="tourRings"></div>
+  <div class="tour-card" id="tourCard" role="dialog" aria-modal="false" aria-labelledby="tourTitle">
+    <div class="tc-meta"><span id="tourCh"></span><span id="tourStep"></span></div>
+    <p class="tc-prev" id="tourPrev" hidden></p>
+    <span class="tc-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>
+    <span class="tc-paused" id="tourPaused" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>Show paused</span>
+    <div class="tc-sub" id="tourSub" hidden></div>
+    <h2 id="tourTitle"></h2>
+    <p id="tourBody"></p>
+    <ol class="tc-tl" id="tourList" hidden><li><span>1</span>Go live everywhere</li><li><span>2</span>Sell in real time</li><li><span>3</span>See your results</li></ol>
+    <div class="tc-foot"><button type="button" class="tc-back" id="tourBack" hidden>Back</button><div class="tc-dots" id="tourDots" aria-hidden="true"></div><span class="tc-hint" id="tourHint"></span><button type="button" class="tc-btn" id="tourBtn"></button></div>
+    <button type="button" class="tc-skip" id="tourSkip">Skip the tour</button>
+  </div>
+</div>

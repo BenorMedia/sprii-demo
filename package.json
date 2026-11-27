@@ -1,0 +1,13 @@
+{
+  "name": "sprii-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sprii interactive live-shopping demo, embeddable in Webflow",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "serve": "node tools/dev-server.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
