@@ -8,8 +8,13 @@
  *   data-portal-id      overrides the default Portal ID (see config.js)
  *   data-region         HubSpot region, default "eu1"
  *   data-form-mode      "legacy" (default, hbspt.forms.create v2 as used on sprii.io) | "new" (new form editor embed)
- *   data-form-title     heading above the form
- *   data-form-text      text under the heading
+ *   data-form-title     optional heading above the email step (empty by default)
+ *   data-form-text      optional text under the heading
+ *   data-cta-label      email-step button text (default "Create my free preview")
+ *   data-email-placeholder  email input placeholder
+ *   data-email-error-message  message shown when a free/disposable email is used
+ *   data-allow-domains  comma-separated domains that are always accepted
+ *   data-disposable-domains-url  URL of a plain-text list of blocked domains ("" to disable)
  *   data-form-card-class  extra class(es) added to the form card, e.g. "nc-card_download ncc-box-shadow"
  *                         (lets a class that exists in the Webflow site style the card)
  *   data-bleed          which parts stretch to the full viewport width: "results" (default) | "all" (also the simulator) | "none"
@@ -67,12 +72,20 @@ function boot() {
     portalId: (d.portalId || DEFAULTS.portalId || "").trim(),
     region: (d.region || DEFAULTS.region).trim(),
     mode: d.formMode === "new" ? "new" : "legacy",
-    title: d.formTitle || DEFAULTS.formTitle,
-    text: d.formText || DEFAULTS.formText,
+    title: d.formTitle != null ? d.formTitle : DEFAULTS.formTitle,
+    text: d.formText != null ? d.formText : DEFAULTS.formText,
     cardClass: (d.formCardClass || "").trim(),
+    ctaLabel: d.ctaLabel || DEFAULTS.ctaLabel,
+    checks: DEFAULTS.checks,
+    brandsImage: DEFAULTS.brandsImage,
+    brandsCount: DEFAULTS.brandsCount,
+    brandsText: DEFAULTS.brandsText,
+    emailPlaceholder: d.emailPlaceholder || DEFAULTS.emailPlaceholder,
+    emailError: d.emailErrorMessage || DEFAULTS.emailError,
+    allowDomains: d.allowDomains || "",
+    disposableUrl: (d.disposableDomainsUrl != null ? d.disposableDomainsUrl : DEFAULTS.disposableUrl).trim(),
     scrollOffset: offset,
-    bleed: bleedMode !== "none",
-    onRestart: () => sim && sim.restart()
+    bleed: bleedMode !== "none"
   });
 
   sim = initSim(host, root, { assets, results });

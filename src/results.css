@@ -1,33 +1,46 @@
-/* Results band + form card. Light DOM, so everything is prefixed nc- and fully specified
-   (the Webflow site CSS must not be able to restyle these elements). */
+/* Results band: title, figures in a row, two-step lead form. Light DOM, so everything is prefixed nc-
+   and fully specified (the Webflow site CSS must not be able to restyle these elements). */
 .nc-res,.nc-res *{box-sizing:border-box}
-.nc-res{display:block;background:#192B3D;color:#fff;padding:88px 0;font-family:'Esrebondgrotesque','Inter','Helvetica Neue',Helvetica,'Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.5;text-align:left;-webkit-font-smoothing:antialiased;outline:none}
+.nc-res{display:block;background:#192B3D;color:#fff;padding:88px 0;font-family:'Esrebondgrotesque','Inter','Helvetica Neue',Helvetica,'Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.5;text-align:left;letter-spacing:normal;text-transform:none;-webkit-font-smoothing:antialiased;outline:none}
 .nc-res[hidden]{display:none !important}
-/* Baseline reset: element selectors from the site CSS (p, h2, button...) must not leak in. Our own .nc-res__* rules are more specific and still win. */
-.nc-res h2,.nc-res h3,.nc-res p,.nc-res div,.nc-res aside,.nc-res button,.nc-res span{font-family:inherit;font-style:normal;font-weight:inherit;letter-spacing:normal;word-spacing:normal;text-transform:none;text-indent:0;text-shadow:none;text-align:inherit;color:inherit}
-.nc-res{letter-spacing:normal;text-transform:none}
 .nc-res [hidden]{display:none !important}
-.nc-res__in{max-width:1280px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:64px;align-items:start}
-.nc-res .nc-res__eb{margin:0 0 10px;padding:0;font-family:inherit;font-weight:600;font-size:13px;line-height:1.4;letter-spacing:.1em;text-transform:uppercase;color:#FF9263}
-.nc-res .nc-res__title{margin:0 0 36px;padding:0;font-family:inherit;font-weight:600;font-size:40px;line-height:1.15;letter-spacing:0;text-transform:none;color:#fff}
-.nc-res__nums{display:grid;grid-template-columns:1fr;gap:0}
-.nc-res__stat{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);align-items:baseline;gap:8px 28px;padding:20px 0;border-top:1px solid rgba(255,255,255,.14);animation:nc-rise .6s cubic-bezier(.16,1,.3,1) both}
+/* Baseline reset for OUR elements only (site element selectors like p/h2 must not leak in). Zero extra specificity: our own .nc-res__* rules still win, and the sprii.io classes used in step 1 are untouched. */
+.nc-res :where([class*="nc-res__"]:not(.nc-res__input,.nc-res__btn,.nc-res__row,.nc-res__checks,.nc-res__brands)){font-family:inherit;font-style:normal;font-weight:inherit;letter-spacing:normal;word-spacing:normal;text-transform:none;text-indent:0;text-shadow:none;text-align:inherit;color:inherit}
+.nc-res__in{max-width:1280px;margin:0 auto;padding:0 40px}
+.nc-res .nc-res__eb{margin:0 0 10px;padding:0;font-size:13px;font-weight:600;line-height:1.4;letter-spacing:.1em;text-transform:uppercase;color:#FF9263}
+.nc-res .nc-res__title{margin:0;padding:0;font-weight:600;font-size:40px;line-height:1.15;color:#fff}
+.nc-res__nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.nc-res__stat{animation:nc-rise .6s cubic-bezier(.16,1,.3,1) both}
 .nc-res__stat:nth-child(2){animation-delay:.12s}
 .nc-res__stat:nth-child(3){animation-delay:.24s}
-.nc-res .nc-res__v{margin:0;padding:0;min-width:3.2ch;font-family:inherit;font-weight:600;font-size:52px;line-height:1.1;letter-spacing:0;font-variant-numeric:tabular-nums;color:#fff}
+.nc-res .nc-res__v{margin:0;padding:0;font-weight:600;font-size:60px;line-height:1.1;font-variant-numeric:tabular-nums;color:#fff}
 .nc-res .nc-res__v.ncc-or{color:#FF9263}
-.nc-res .nc-res__s{margin:0;padding:0;font-size:16px;line-height:1.4;color:#D6DEE6}
-.nc-res__foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:12px;padding-top:28px;border-top:1px solid rgba(255,255,255,.14)}
-.nc-res .nc-res__note{margin:0;padding:0;font-size:14px;line-height:1.4;color:#B9C5D1}
-.nc-res .nc-res__again{appearance:none;display:inline-flex;align-items:center;justify-content:center;margin:0;min-height:48px;padding:12px 24px;border:2px solid #fff;border-radius:9px;background:transparent;color:#fff;font:inherit;font-size:18px;line-height:1.2;cursor:pointer;text-decoration:none;transition:background .15s,transform .15s}
-.nc-res .nc-res__again:hover{background:rgba(255,255,255,.08)}
-.nc-res .nc-res__again:active{transform:scale(.98)}
-.nc-res .nc-res__again:focus-visible{outline:2px solid #FF6624;outline-offset:3px}
+.nc-res .nc-res__s{margin:4px 0 0;padding:0;font-size:16px;line-height:1.4;color:#D6DEE6}
 
-/* Form card */
+/* Lead form: step 1 (email) -> step 2 (HubSpot) */
+.nc-res__cta{margin-top:48px;padding-top:40px;border-top:1px solid rgba(255,255,255,.14)}
+.nc-res .nc-res__head{margin:0 0 20px;max-width:760px}
+.nc-res .nc-res__ctitle{margin:0 0 6px;padding:0;font-weight:600;font-size:26px;line-height:1.2;color:#fff}
+.nc-res .nc-res__ctext{margin:0;padding:0;font-size:16px;line-height:1.5;color:#D6DEE6}
+/* Step 1 uses the sprii.io Webflow classes. These :where() rules (zero specificity) only apply when those
+   classes are missing (e.g. local test page), so the site styles always win on the real page. */
+.nc-res__step1{width:32em;max-width:100%}
+:where(.nc-res__checks){display:flex;flex-wrap:wrap;gap:1.2em;align-items:center;margin:0 0 20px}
+:where(.nc-res__checks > div){display:flex;align-items:center;gap:.5em;font-size:15px;color:#D6DEE6;font-weight:500}
+:where(.nc-res__checks .nc-icon){width:1em;height:.8em;color:#FF6624;flex:none}
+:where(.nc-res__brands){display:flex;align-items:center;gap:.8em;margin-top:20px}
+:where(.nc-res__brands img){height:36px;width:auto;border-radius:999px}
+:where(.nc-res__brands > div){font-size:14px;color:#9DAAB7}
+:where(.nc-res__brands strong){color:#fff}
+:where(.nc-res .nc-course-form){display:flex;align-items:stretch;gap:1em;padding:.5em;border:1px solid #4a5a69;border-radius:.5em}
+:where(.nc-res .nc-res__input){flex:1 1 auto;min-width:0;margin:0;padding:0 0 0 .5em;border:0;background:transparent;font-size:1.25em;line-height:1.35;font-weight:500;color:#fff;outline:none;font-family:inherit}
+:where(.nc-res .nc-res__input)::placeholder{color:#9DAAB7;opacity:1}
+:where(.nc-res .nc-res__btn){flex:0 0 auto;display:flex;justify-content:center;align-items:center;margin:0;padding:.8em 1.2em;border:.13em solid #FF6624;border-radius:.5em;background:#FF6624;color:#fff;font:inherit;font-size:1.25em;line-height:1.2;font-weight:500;white-space:nowrap;cursor:pointer}
+.nc-res--busy .nc-res__btn{pointer-events:none;opacity:.7}
+.nc-res .nc-res__err{margin:10px 0 0;padding:0;font-size:15px;line-height:1.4;color:#FF9263}
+.nc-res .nc-res__input[aria-invalid="true"]{color:#FF9263}
 :where(.nc-res .nc-res__card){background:#fff;color:#192B3D;border-radius:20px;padding:32px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
-.nc-res .nc-res__ctitle{margin:0 0 8px;padding:0;font-family:inherit;font-weight:600;font-size:26px;line-height:1.2;letter-spacing:0;text-transform:none;color:#192B3D}
-.nc-res .nc-res__ctext{margin:0 0 20px;padding:0;font-size:16px;line-height:1.5;color:#3E5165}
+.nc-res__step2{max-width:760px}
 .nc-res .nc-res__loading{margin:0;padding:24px 0;font-size:15px;color:#5A6B7C}
 
 /* HubSpot form (embed v2). Generic port of the per-form CSS sprii.io uses, scoped to the card
@@ -80,28 +93,25 @@
 
 @keyframes nc-rise{from{opacity:0;transform:translateY(16px)}}
 
-/* No form configured: same layout as the original (title left, three figures in a row) */
-.nc-res--solo .nc-res__in{grid-template-columns:1fr}
-.nc-res--solo .nc-res__nums{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.nc-res--solo .nc-res__stat{display:block;border-top:0;padding:0}
-.nc-res--solo .nc-res__v{font-size:60px}
-.nc-res--solo .nc-res__s{margin-top:4px}
-.nc-res--solo .nc-res__foot{margin-top:36px}
+/* No form configured: only the figures, no lead form */
+.nc-res--solo .nc-res__cta{display:none}
 
 @media (max-width:1100px){
-  .nc-res__in{gap:40px}
-  .nc-res .nc-res__v{font-size:44px}
+  .nc-res .nc-res__v{font-size:48px}
 }
 @media (max-width:900px){
   .nc-res{padding:48px 0}
-  .nc-res__in{grid-template-columns:1fr;padding:0 20px;gap:32px}
-  .nc-res .nc-res__title{font-size:32px;margin-bottom:24px}
+  .nc-res__in{padding:0 20px}
+  .nc-res .nc-res__title{font-size:32px}
+  .nc-res__nums{grid-template-columns:1fr;gap:18px;margin-top:28px}
+  .nc-res .nc-res__v{font-size:44px}
+  .nc-res__cta{margin-top:36px;padding-top:28px}
   .nc-res__card{padding:24px 20px;border-radius:16px}
-  .nc-res--solo .nc-res__nums{grid-template-columns:1fr;gap:18px}
-  .nc-res--solo .nc-res__v{font-size:44px}
 }
-@media (max-width:480px){
-  .nc-res__stat{grid-template-columns:1fr;gap:2px}
+@media (max-width:520px){
+  .nc-res .nc-course-form{flex-direction:column;gap:.6em}
+  .nc-res .nc-res__input{min-height:2.4em}
+  .nc-res .nc-res__btn{width:100%}
 }
 @media (prefers-reduced-motion:reduce){
   .nc-res__stat{animation:none}

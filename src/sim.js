@@ -71,13 +71,25 @@ function nextProduct(id) {
   const i = SIM.products.findIndex((p) => p.id === id);
   return SIM.products[(i + 1) % SIM.products.length].id;
 }
+function nextUnpinned(id) {
+  const i = SIM.products.findIndex((p) => p.id === id);
+  for (let k = 1; k < SIM.products.length; k++) {
+    const p = SIM.products[(i + k) % SIM.products.length];
+    if (!S.pinnedAll.includes(p.id)) return p.id;
+  }
+  return null;
+}
+/* The host never leaves a product until it has been pinned: an unpinned product's clip loops.
+   Once it is pinned she moves on to the next unpinned product; when all are pinned she stays on the last one shown. */
 function playProduct(id) {
   if (S.phase !== "live") return;
   S.onScreen = id;
-  const last = SIM.products[SIM.products.length - 1].id;
   const first = SIM.products[0].id;
-  const stay = id === last || (TOUR.on && id === first && !(S.answered && S.offerUsed));
-  playV(prod(id).video, () => playProduct(stay ? id : nextProduct(id)));
+  const holdFirst = TOUR.on && id === first && !(S.answered && S.offerUsed);
+  playV(prod(id).video, () => {
+    if (holdFirst || !S.pinnedAll.includes(id)) return playProduct(id);
+    playProduct(nextUnpinned(id) || id);
+  });
   renderProducts(); nextCue();
 }
 /* Preload the remaining videos only once the simulator is close to the viewport (not on page load). */
@@ -96,7 +108,7 @@ function track(event, props) { window.dataLayer.push(Object.assign({ event: "spr
 /* ===== State ===== */
 let S, tickId;
 function freshState() {
-  return { step: 1, phase: "setup", on: { fb: true, ig: true, web: true }, view: "fb",
+  return { step: 1, phase: "setup", on: { fb: false, ig: false, web: false }, view: "fb",
     v: { fb: 0, ig: 0, web: 0 }, peak: 0, comments: 0, orders: 0, revenue: 0,
     pinned: null, onScreen: null, pinnedAll: [], answered: false, offer: false, liveSec: 0, showSec: 0,
     timers: [] };
@@ -130,6 +142,15 @@ function tick(task) {
 function showPanel(id) { ["pSetup","pLive","pResults"].forEach((p) => $("#" + p).hidden = p !== id); }
 function showScreen(id) { ["phPre","phLive","phEnd"].forEach((p) => $("#" + p).hidden = p !== id); }
 
+function startEndRotation() {
+  const box = $("#endProd"), end = $("#phEnd");
+  box.innerHTML = `<div class="ep-head"><b>Missed something?</b><span>Comment the buy code to order</span></div>` +
+    SIM.products.map((p) => `<div class="ep-card"><div class="ep-img"><img src="${IMG[p.img]}" alt=""></div><div class="ep-info"><span class="ep-brand">${esc(SIM.brand)}</span><b class="ep-name">${esc(p.name)}</b><span class="ep-price">${fmtM(p.price)}</span></div><div class="ep-code"><small>Comment</small><span>BUY ${esc(p.keyword)}</span></div></div>`).join("");
+  end.classList.remove("show-prod");
+  const iv = setInterval(() => { if (S.phase === "setup") { clearInterval(iv); end.classList.remove("show-prod"); return; } end.classList.toggle("show-prod"); }, 5000);
+  S.timers.push(iv);
+}
+
 function renderSetup() {
   $("#preTitle").textContent = SIM.brandShort;
   $("#chanChips").innerHTML = SIM.channels.map((c) =>
@@ -138,18 +159,27 @@ function renderSetup() {
     `<li class="prod">${thumb(p)}<div class="grow"><p class="prod-name">${p.name}</p><p class="prod-price">${fmtM(p.price)}</p></div></li>`).join("");
   $("#chanChips").querySelectorAll(".chip").forEach((el) => el.addEventListener("click", () => {
     const id = el.dataset.ch;
-    const count = Object.values(S.on).filter(Boolean).length;
-    if (S.on[id] && count === 1) return;
+    if (S.phase !== "setup") return;
     S.on[id] = !S.on[id];
+    $("#chanChips").classList.remove("need");
     el.setAttribute("aria-pressed", S.on[id]);
     track("channels_changed", { channels: Object.keys(S.on).filter((k) => S.on[k]).join(",") });
-    renderTabs();
+    renderTabs(); updateGoLive();
   }));
-  renderTabs();
+  renderTabs(); updateGoLive();
+}
+function anyChannel() { return Object.values(S.on).some(Boolean); }
+function updateGoLive() {
+  if (S.phase !== "setup") return;
+  const ok = anyChannel();
+  const cb = $("#coachBtn"); if (cb && cb.textContent === "Go live") cb.disabled = !ok;
+  if (typeof TOUR !== "undefined" && TOUR.cur && TOUR.cur.key === "golive") { const tb = $("#tourBtn"); tb.disabled = !ok; }
+  $("#chanHint").textContent = ok ? `Streaming to ${Object.values(S.on).filter(Boolean).length} of 3 channels. One stream goes out to all of them.` : "Pick at least one channel to go live.";
 }
 
 function renderTabs() {
-  const enabled = SIM.channels.filter((c) => S.on[c.id]);
+  let enabled = SIM.channels.filter((c) => S.on[c.id]);
+  if (!enabled.length) enabled = SIM.channels;
   if (!S.on[S.view]) S.view = enabled[0].id;
   $("#viewTabs").innerHTML = enabled.map((c) =>
     `<button role="tab" data-v="${c.id}" aria-selected="${c.id === S.view}">${ICON[c.id]}${c.name === "Your website" ? "Website" : c.name}</button>`).join("");
@@ -172,7 +202,9 @@ function renderPhoneChrome() {
 
 /* ===== Go live ===== */
 function startCountdown() {
-  if (S.phase !== "setup" || S.cdStarted) return; S.cdStarted = true;
+  if (S.phase !== "setup" || S.cdStarted) return;
+  if (!anyChannel()) { const cc = $("#chanChips"); cc.classList.remove("need"); void cc.offsetWidth; cc.classList.add("need"); return; }
+  S.cdStarted = true;
   track("go_live", { channels: Object.keys(S.on).filter((k) => S.on[k]).join(",") });
   cfg.results.prefetch();
   coach("Going live on <b>" + Object.values(S.on).filter(Boolean).length + " channels</b> with one stream…");
@@ -231,11 +263,12 @@ function nextCue() {
   const remaining = SIM.products.filter((p) => !S.pinnedAll.includes(p.id));
   if (on) return coach(`She’s showing the <b>${on.name}</b> now. Pin it so viewers can buy it right away.`, `Pin ${on.name}`, () => pin(on.id), true);
   if (S.questionShown && !S.answered) return coach(`${SIM.question.who} on ${chan(SIM.question.ch).name} asks if she can see it on skin. <b>Answer her on stream.</b>`, "Answer on stream", () => $("#answerBtn").click(), true);
-  if (S.pinnedAll.length && S.answered && !S.offerUsed && !$("#offerWrap").hidden) {
-    const ob = $("#offerBtn"); if (ob) { ob.classList.add("pulse"); ob.closest(".offer2").classList.add("nudge"); }
+  if (S.answered && !S.replyDone && !S.offerUsed) return coach(`Watch your answer land in the chat for every viewer.`);
+  if (S.pinnedAll.length && S.answered && S.replyDone && !S.offerUsed && !$("#offerWrap").hidden) {
+    const ob = $("#offerBtn"); if (ob) { ob.disabled = false; ob.removeAttribute("title"); ob.classList.add("pulse"); ob.closest(".offer2").classList.add("nudge"); }
     return coach(`Questions answered. Now give viewers a reason to buy tonight: <b>start a show offer</b>.`, "Start offer", () => { const b = $("#offerBtn"); if (b) b.click(); }, true);
   }
-  if (remaining.length) return coach(S.pinnedAll.length ? `Nice. Next up is the <b>${remaining[0].name}</b>. Pin it as soon as she shows it.` : `Watch the stream. Pin each product when she shows it.`);
+  if (remaining.length) { const up = prod(nextUnpinned(S.onScreen || SIM.products[0].id) || remaining[0].id); return coach(S.pinnedAll.length ? `Nice. Next up is the <b>${up.name}</b>. Pin it as soon as she shows it.` : `Watch the stream. Pin each product when she shows it.`); }
   if (S.answered && S.offerUsed) return coach(`All three products sold live. That’s live shopping: show it, talk about it, sell it. <b>End the show</b> when you’re ready.`, "End show", endShow, true);
   return coach(`All three products are pinned. Keep an eye on the comments.`);
 }
@@ -262,7 +295,7 @@ function pin(id) {
   track("pin", { product: id });
   updatePinCount();
   if (!first) nextCue();
-  if (TOUR.on && !first) { const nx = nextProduct(id); if (nx !== SIM.products[0].id && !S.pinnedAll.includes(nx)) later(() => { if (S.onScreen === id && S.phase === "live") playProduct(nx); }, 2500); }
+  if (TOUR.on && !first) { const nx = nextUnpinned(id); if (nx && nx !== SIM.products[0].id) later(() => { if (S.onScreen === id && S.phase === "live") playProduct(nx); }, 2500); }
   if (first) {
     setStep(2); $("#checklist").hidden = false;
     [["Emma", "fb"], ["Oskar", "fb"], ["Amira", "ig"], ["Sofie", "fb"]].forEach(([w, c]) => addComment({ who: w, ch: c, text: "BUY " + p.keyword }));
@@ -274,7 +307,6 @@ function pin(id) {
       addComment({ who: SIM.question.who, ch: SIM.question.ch, text: SIM.question.text });
       S.questionShown = true; nextCue();
     }, 2200);
-    $("#offerWrap").hidden = false;
   }
 }
 function renderPrice() {
@@ -287,6 +319,8 @@ function renderPrice() {
 $("#answerBtn").addEventListener("click", () => {
   S.answered = true; $("#question").hidden = true; tick("answer"); track("answer");
   S.calmUntil = Date.now() + 8000;
+  S.replyDone = false;
+  if (!TOUR.on) later(() => { S.replyDone = true; nextCue(); }, 5000);
   addComment({ host: true, text: SIM.question.answer, replyTo: SIM.question.who }); if (TOUR.on) later(() => tourNotice("n_reply"), 600);
   S.onScreen = null; renderProducts();
   playV("demo", () => playProduct(TOUR.on && !S.offerUsed ? SIM.products[0].id : nextProduct("oil")));
@@ -430,7 +464,7 @@ function endShow() {
   S.phase = "after"; clearInterval(tickId); track("end_show", { orders: S.orders, revenue: Math.round(S.revenue) });
   const b = $("#liveBadge"); b.textContent = "Ended"; b.className = "badge";
   $("#checklist").hidden = true;
-  showScreen("phEnd"); $("#liveVid").pause();
+  showScreen("phEnd"); $("#liveVid").pause(); startEndRotation();
   $("#watchLbl").textContent = "Peak viewers"; $("#sWatch").textContent = fmtN(S.peak);
   coach(S.autoEnded ? `<b>90 minutes are up.</b> The show ended automatically. Adding up your results…` : `That’s a wrap. Adding up your show…`);
   later(showResults, 1600);
@@ -473,11 +507,11 @@ const TOUR_ORDER = ["o_studio","o_phone","o_results","o_comments","golive","pin_
 const CH = { 0: "Your studio, step by step", 1: "1 · Go live", 2: "2 · Sell in real time", 3: "3 · Your results" };
 const PHONE = ".col-c .phone";
 const TDEF = {
-  o_studio:  { ch: 0, title: "Your Sprii Studio", body: "This is where you run the show: go live, pin products and start offers.", targets: [".colhead .ch:nth-child(1)", ".col-l"], btnLabel: "Next", union: true },
+  o_studio:  { ch: 0, title: "Your control center", body: "This is where you run the show: go live, pin products and start offers.", targets: [".colhead .ch:nth-child(1)", ".col-l"], btnLabel: "Next", union: true },
   o_phone:   { ch: 0, title: "What shoppers see", body: "The same show, live on Facebook, Instagram and your website. Switch channels under the phone.", targets: [".colhead .ch.mid", ".col-c"], btnLabel: "Next", union: true },
   o_results: { ch: 0, title: "Live results", body: "Viewers, orders and revenue update the moment they happen.", targets: [".colhead .ch:nth-child(3)", ".col-r .stat2"], btnLabel: "Next", union: true },
-  o_comments:{ ch: 0, title: "Live comments", body: "Every comment from every channel lands in one feed, so you never miss a question.", targets: [".col-r .cmts"], btnLabel: "Let’s go live" },
-  golive:    { ch: 1, title: "Pick your channels, then go live", body: "Sprii sends one show to every channel you choose. Keep all three on for the full experience.", targets: ["#chanChips"], btn: true },
+  o_comments:{ ch: 0, title: "Live comments", body: "Every comment from every channel lands in one feed, so you never miss a question.", targets: [".col-r .cmts"], btnLabel: "Got it" },
+  golive:    { ch: 1, title: "Pick your channels, then go live", body: "Pick the channels you want to stream to. Sprii sends one show to all of them at once. Choose all three for the full experience.", targets: ["#chanChips"], btn: true },
   pin_oil:   { ch: 2, title: "Pin the Glimmer Oil", body: "She’s showing it right now. Pinning puts it on screen with a buy button on every channel.", hint: "Tap Pin to continue", targets: ['[data-pin="oil"]'], place: "below" },
   n_c2b1:    { ch: 2, sub: 1, title: "The buy code", body: "Every pinned product shows a buy code on screen. Here it’s “BUY OIL”.", targets: ["#phCard"] },
   n_c2b2:    { ch: 2, sub: 2, title: "Comment the code", body: "Shoppers type the buy code in the comments. No links, no leaving the stream.", targets: ["#phLive .ph-bar"] },
@@ -589,6 +623,7 @@ function tourNotice(key) {
 }
 function tourDone() {
   S.paused = false;
+  if (S.answered && !S.replyDone) { S.replyDone = true; if (S.phase === "live") nextCue(); }
   if (TOUR.nq.length) return tourShow(TOUR.nq.shift());
   TOUR.cur = null;
   if (S.phase === "live") nextCue();
@@ -644,7 +679,7 @@ function tourRender(step, review) {
   TOUR.cur = step; TOUR.shownAt = Date.now();
   c2bStage(review ? null : step.key);
   const card = $("#tourCard"); const def = TDEF[step.key] || {};
-  card.className = "tour-card" + (step.type === "welcome" ? " welcome" : step.type === "wait" ? " wait" : "") + (review ? " review" : "");
+  card.className = "tour-card" + (step.type === "welcome" ? " welcome" : step.type === "wait" ? " wait" + (S.phase === "after" || S.phase === "results" ? " on-dark" : "") : "") + (review ? " review" : "");
   card.style.animation = "none"; void card.offsetWidth; card.style.animation = "";
   const btn = $("#tourBtn"), hint = $("#tourHint"), back = $("#tourBack"), prevEl = $("#tourPrev");
   $("#tourList").hidden = step.type !== "welcome"; if (step.type === "welcome" || step.type === "wait") $("#tourSub").hidden = true;
@@ -680,10 +715,11 @@ function tourRender(step, review) {
       S.paused = true;
       btn.hidden = false; btn.textContent = def.btnLabel || "Got it";
       if (def.ch === 0 && step.key === "o_comments") btn.classList.add("or");
-      btn.onclick = () => { if (step.key === "n_results") { tourStop(); track("tour_complete"); } else tourDone(); };
+      btn.onclick = () => { if (step.key === "n_reply") S.replyDone = true; if (step.key === "n_results") { tourStop(); track("tour_complete"); } else tourDone(); };
     } else if (def.btn || isMobile()) {
-      btn.hidden = false; btn.textContent = step.label; btn.classList.add("or");
+      btn.hidden = false; btn.textContent = step.key === "golive" ? "Let’s go live" : step.label; btn.classList.add("or");
       btn.onclick = () => { if (step.action) step.action(); };
+      btn.disabled = step.key === "golive" && !anyChannel();
     } else hint.textContent = def.hint || "";
   }
   $("#tourSkip").onclick = () => tourStop();
@@ -776,8 +812,7 @@ function start() {
   S = freshState(); feedItems.length = 0;
   $("#feed").innerHTML = ""; $("#phChat").innerHTML = "";
   $("#phCard").hidden = true; $("#phOffer").hidden = true; $("#question").hidden = true; $("#viewTabs").hidden = false;
-  $("#offerWrap").hidden = true;
-  $("#offerWrap").innerHTML = `<div class="offer2"><div class="t"><p>Show offer</p><p>15% off everything for 10 minutes</p></div><button type="button" id="offerBtn">Start offer</button></div>`;
+  $("#offerWrap").innerHTML = `<div class="offer2"><div class="t"><p>Show offer</p><p>15% off everything for 10 minutes</p></div><button type="button" id="offerBtn" disabled title="Available later in the show">Start offer</button></div>`;
   $("#offerBtn").addEventListener("click", () => { S.offer = true; S.offerUsed = true; S.offerEnd = S.showSec + 600; tick("offer"); track("offer");
     $("#offerWrap").innerHTML = `<div class="offer2 on"><div class="t"><p>Show offer</p><p>15% off everything for 10 minutes</p></div><span class="live-tag" id="offerLeft">10:00 left</span></div>`;
     showOfferBanner(); renderPrice();
@@ -798,7 +833,7 @@ function start() {
   ROOT.querySelectorAll(".mtabs button").forEach((x) => x.setAttribute("aria-selected", x.dataset.mt === "studio"));
   showPanel("pSetup"); showScreen("phPre"); setStep(1); renderSetup(); renderBars();
   ["#sWatch", "#sOrders", "#sComments"].forEach((q) => $(q).textContent = "0"); $("#sRevenue").textContent = fmtM(0);
-  coach(`You’re about to go live for <b>${SIM.brand}</b>. Pick your channels, then hit go.`, "Go live", startCountdown, true);
+  coach(`You’re about to go live as the beauty brand ${SIM.brand}. <b>Pick your channels</b>, then hit go.`, "Go live", startCountdown, true); updateGoLive();
 }
 /* Pre-show video: loaded/played only when the simulator is near/in view. */
 let near = false, inView = false;

@@ -21,7 +21,7 @@
       </div>
 
       <div class="colhead" aria-hidden="false">
-        <div class="ch"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><div><h3>Your Sprii Studio</h3><p>What you do as the host</p></div></div>
+        <div class="ch"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><div><h3>Your control center</h3><p>What you do as the host</p></div></div>
         <div class="ch mid"><span class="ci or"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><div><h3>What shoppers see</h3><p>Live on every channel you picked</p></div></div>
         <div class="ch"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><div><h3>Live results</h3><p>Viewers, orders and revenue as they happen</p></div></div>
       </div>
@@ -41,15 +41,19 @@
           <div class="lpanel" id="pSetup">
             <p class="lbl2">Channels</p>
             <div class="chips" id="chanChips"></div>
-            <p class="hint">One stream goes out to every channel you pick.</p>
+            <p class="hint" id="chanHint">Pick at least one channel to go live.</p>
             <p class="lbl2" style="margin-top:22px">Tonight’s products</p>
             <ul class="rundown" id="rundown"></ul>
+            <p class="lbl2" style="margin-top:20px">Special offers &amp; gamification</p>
+            <div class="offer2"><div class="t"><p>Show offer</p><p>15% off everything for 10 minutes</p></div><button type="button" disabled>Start offer</button></div>
+            <p class="hint offer-hint">Ready to use once you’re live.</p>
           </div>
 
           <div class="lpanel" id="pLive" hidden>
             <p class="lbl2">Products · <span id="pinLbl">0 of 3 pinned</span></p>
             <ul class="prodlist" id="prodList"></ul>
-            <div id="offerWrap" style="margin-top:14px" hidden></div>
+            <p class="lbl2" style="margin-top:20px">Special offers &amp; gamification</p>
+            <div id="offerWrap"></div>
           </div>
 
           <div class="lpanel" id="pResults" hidden>
@@ -122,6 +126,7 @@
                 <p class="pre-sub">The best moments from tonight stay shoppable on our website.</p>
                 <div class="pre-q">See you at the next show!</div>
               </div>
+              <div class="end-prod" id="endProd"></div>
               <span id="endMark" hidden></span>
             </div>
 
@@ -133,7 +138,7 @@
         </div>
 
         <div class="mtabs" role="tablist" aria-label="Studio sections">
-          <button type="button" role="tab" data-mt="studio" aria-selected="true">Your Sprii Studio</button>
+          <button type="button" role="tab" data-mt="studio" aria-selected="true">Your control center</button>
           <button type="button" role="tab" data-mt="feed" aria-selected="false">Live results</button>
         </div>
 
@@ -158,7 +163,7 @@
         </div>
       </div>
     </div>
-    <p class="fine2">Show time is sped up. Viewer names, comments and figures are illustrative.</p>
+    <p class="fine2">A simplified simulation of how Sprii works. Show time is sped up, and viewer names, comments and figures are illustrative.</p>
   </div>
 </section>
 <div id="tour" hidden>

@@ -1,6 +1,6 @@
 # Sprii interactive demo
 
-Self-contained live-shopping simulator ("The simulator" + "Step 3 · Your results" with a HubSpot form), built to be embedded in Webflow.
+Self-contained live-shopping simulator ("The simulator" + "Step 3 · Your results" with a two-step lead form: work email, then the HubSpot form), built to be embedded in Webflow.
 
 ## How it works
 
@@ -19,13 +19,20 @@ See `embeds/webflow-embed.html`. In short: a Div Block with `data-nc-demo` and `
 | `data-portal-id` | no | Overrides the default Portal ID in `src/config.js` |
 | `data-region` | no | HubSpot region, default `eu1` |
 | `data-form-mode` | no | `legacy` (default, `hbspt.forms.create` v2, same as sprii.io) or `new` (new form editor embed) |
-| `data-form-title` / `data-form-text` | no | Heading and text above the form |
-| `data-form-card-class` | no | Extra class(es) for the form card, e.g. `nc-card_download ncc-box-shadow`. Classes defined in the Webflow site then style the card |
+| `data-form-title` / `data-form-text` | no | Optional heading and text above the email step (empty by default) |
+| `data-cta-label` | no | Email-step button text (default `Create my free preview`) |
+| `data-email-placeholder` | no | Email input placeholder (default `Your work email`) |
+| `data-email-error-message` | no | Message shown when a free/disposable email is used |
+| `data-allow-domains` | no | Comma-separated domains that are always accepted |
+| `data-disposable-domains-url` | no | URL of a plain-text list of blocked domains (default: the list sprii.io already uses; `""` disables it) |
+| `data-form-card-class` | no | Extra class(es) for the HubSpot form card (step 2), e.g. `nc-card_download ncc-box-shadow`. Classes defined in the Webflow site then style the card |
 | `data-bleed` | no | Which parts stretch to the full viewport width even inside a Webflow container: `results` (default), `all` (also the simulator) or `none` |
 | `data-scroll-offset` | no | Pixels to keep free at the top when scrolling (fixed navbar height) |
 | `data-assets` | no | Overrides the assets base URL |
 
 Notes
+- Step 1 also shows the three checks above the email field and the headshots image + "235 brands…" text below, built with the same Webflow classes as sprii.io (`nc-wrap`, `nc-icon`, `nc-text_s`, `nc-course-form`, `nc-course-input`, `nc-button`, `nc-card_download-headshots`…), so the site styles apply unchanged. Copy and image URL live in `src/config.js`.
+- Results flow: title + three figures in a row, then step 1 (work email, same rules as the sprii.io hero form: no free or disposable providers) and step 2 (the HubSpot form with the email pre-filled). Pre-fill only works in `legacy` mode (the new-editor embed is an iframe).
 - The HubSpot form styles (inputs, button, consent, 2-column rows) are built in (`src/results.css`, scoped to the card, valid for any form ID). No extra CSS embed is needed.
 - Full-bleed needs ancestors without `overflow: hidden` (it would clip the stretched band).
 - Don't place the demo inside an element that has a CSS `transform`, `filter` or Webflow scroll animation: it would break the full-screen tour overlay (`position: fixed`).
