@@ -201,7 +201,7 @@ a{color:var(--accent)}
 .btn2.out{background:transparent;border-color:#fff;color:#fff}
 .btn2.out:hover{background:rgba(255,255,255,.08);color:#fff}
 .btn2 svg{width:18px;height:18px;flex:none}
-.sim2{background:var(--cream);padding:88px 0 96px}
+.sim2{background:var(--cream);padding:48px 0 96px}
 .sim-head{text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;margin-bottom:36px}
 .eyebrow2{margin:0;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2)}
 .sim-head h2{margin:0;font-family:var(--serif);font-weight:400;font-size:44px;line-height:1.15}

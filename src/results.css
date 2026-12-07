@@ -19,12 +19,12 @@
 
 /* Lead form: step 1 (email) -> step 2 (HubSpot) */
 .nc-res__cta{margin-top:48px;padding-top:40px;border-top:1px solid rgba(255,255,255,.14)}
-.nc-res .nc-res__head{margin:0 0 20px;max-width:760px}
+.nc-res .nc-res__head{margin:0 0 20px}
 .nc-res .nc-res__ctitle{margin:0 0 6px;padding:0;font-weight:600;font-size:26px;line-height:1.2;color:#fff}
 .nc-res .nc-res__ctext{margin:0;padding:0;font-size:16px;line-height:1.5;color:#D6DEE6}
 /* Step 1 uses the sprii.io Webflow classes. These :where() rules (zero specificity) only apply when those
    classes are missing (e.g. local test page), so the site styles always win on the real page. */
-.nc-res__step1{width:32em;max-width:100%}
+.nc-res__step1{width:100%}
 :where(.nc-res__checks){display:flex;flex-wrap:wrap;gap:1.2em;align-items:center;margin:0 0 20px}
 :where(.nc-res__checks > div){display:flex;align-items:center;gap:.5em;font-size:15px;color:#D6DEE6;font-weight:500}
 :where(.nc-res__checks .nc-icon){width:1em;height:.8em;color:#FF6624;flex:none}
@@ -40,7 +40,7 @@
 .nc-res .nc-res__err{margin:10px 0 0;padding:0;font-size:15px;line-height:1.4;color:#FF9263}
 .nc-res .nc-res__input[aria-invalid="true"]{color:#FF9263}
 :where(.nc-res .nc-res__card){background:#fff;color:#192B3D;border-radius:20px;padding:32px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
-.nc-res__step2{max-width:760px}
+.nc-res__step2{width:100%}
 .nc-res .nc-res__loading{margin:0;padding:24px 0;font-size:15px;color:#5A6B7C}
 
 /* HubSpot form (embed v2). Generic port of the per-form CSS sprii.io uses, scoped to the card
