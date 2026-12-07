@@ -1,0 +1,52 @@
+<!--
+  Sprii hero phone (video + "One stream, three channels" tag), extracted from the demo artifact.
+  Paste this whole block into an Embed element in the hero. Classes are prefixed nchp- so they can't collide with the site.
+  Video and host image load from jsDelivr (repo assets, v1.1.1). Fonts: uses the site's Esrebondgrotesque / Domaine Display.
+  Size: change the two 300px widths (.nchp-hero-phone and .nchp-hero-cap) to scale it.
+-->
+<style>
+.nchp-hero-vis,.nchp-hero-vis *{box-sizing:border-box}
+.nchp-hero-vis{font-family:'Esrebondgrotesque','Inter','Helvetica Neue',Helvetica,Arial,sans-serif;line-height:1.6;color:#fff;text-align:left}
+.nchp-hero-vis p,.nchp-hero-vis div,.nchp-hero-vis span,.nchp-hero-vis i{font-family:inherit;font-style:normal;letter-spacing:normal;text-transform:none}
+.nchp-phone{width:300px;max-width:100%;aspect-ratio:9/18.5;background:#192B3D;border-radius:42px;padding:10px;box-shadow:0 1px 2px rgba(25,43,61,.06),0 8px 24px rgba(25,43,61,.06);position:relative}
+.nchp-phone::before{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:76px;height:20px;border-radius:999px;background:#000;z-index:10}
+.nchp-screen{width:100%;height:100%;border-radius:33px;overflow:hidden;position:relative;background:#DAD7C6;color:#192B3D;font-size:13px}
+.nchp-scr{position:absolute;inset:0}
+.nchp-ph-pre{padding:0 !important;justify-content:flex-start !important;gap:0 !important;background:#192B3D}
+.nchp-ph-pre video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nchp-pre-dim{position:absolute;inset:0;background:linear-gradient(rgba(8,14,20,.74),rgba(8,14,20,.64) 55%,rgba(8,14,20,.48))}
+.nchp-pre-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:54px 18px 0}
+.nchp-pre-brand{position:relative;font-weight:600;font-size:17px;letter-spacing:.04em;color:#fff;margin-bottom:22px}
+.nchp-pre-brand i{position:absolute;right:-14px;top:9px;font-family:'Domaine Display','Playfair Display',Georgia,'Times New Roman',serif;font-style:italic;font-weight:500;font-size:22px;color:#FF6624;letter-spacing:0}
+.nchp-ph-pre .nchp-pre-h{font-weight:600;font-size:40px;line-height:.98;letter-spacing:-.01em;color:#fff;text-transform:uppercase;margin:0 0 12px}
+.nchp-ph-pre .nchp-pre-sub{font-size:12.5px;line-height:1.35;color:#fff;margin:0;max-width:240px}
+.nchp-pre-host{position:absolute;left:-14px;bottom:0;width:78%;z-index:2}
+.nchp-pre-q{position:absolute;right:10px;bottom:46px;width:112px;height:112px;border-radius:50%;background:#E0561E;color:#fff;font-weight:600;font-size:13px;line-height:1.2;display:grid;place-items:center;text-align:center;padding:14px;z-index:3;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.nchp-ph-pre{background-size:cover !important;background-position:center !important;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;background:#192B3D;color:#fff;gap:10px}
+.nchp-ph-pre h3{font-family:'Domaine Display','Playfair Display',Georgia,'Times New Roman',serif;font-weight:500;font-size:22px;margin:4px 0 0;line-height:1.2}
+.nchp-ph-pre p{margin:0;color:#C9D3DC;font-size:13px}
+.nchp-hero-vis{position:relative;display:flex;justify-content:center;min-height:600px}
+.nchp-hero-phone{width:292px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.nchp-hero-vis{justify-content:center;align-items:center;gap:26px;min-height:0}
+.nchp-hero-vis{flex-direction:column;align-items:flex-start;justify-content:center;gap:16px}
+.nchp-hero-phone{width:268px}
+.nchp-hero-cap{width:268px;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center}
+.nchp-hero-cap p{margin:0;font-size:13.5px;color:#C3CDD7;display:flex;align-items:center;gap:8px}
+.nchp-hero-cap .nchp-ics{display:inline-flex;gap:4px}
+.nchp-hero-cap .nchp-ics svg{width:18px;height:18px}
+.nchp-hero-vis{align-items:center}
+.nchp-hero-phone{width:300px}
+.nchp-hero-cap{width:300px}
+</style>
+<div class="nchp-hero-vis">
+  <div aria-hidden="true"><div class="nchp-phone nchp-hero-phone"><div class="nchp-screen"><div class="nchp-scr nchp-ph-pre">
+          <video src="https://cdn.jsdelivr.net/gh/BenorMedia/sprii-demo@1.1.1/assets/video/preshow.mp4" muted autoplay loop playsinline preload="auto"></video>
+          <div class="nchp-pre-dim"></div>
+          <div class="nchp-pre-in"><div class="nchp-pre-brand"><span>ECOOKING</span><i>live</i></div><p class="nchp-pre-h">Starting<br>soon…</p><p class="nchp-pre-sub">Get ready for an evening of glow tips, exclusive show offers and a few surprises.</p></div>
+          <img class="nchp-pre-host" src="https://cdn.jsdelivr.net/gh/BenorMedia/sprii-demo@1.1.1/assets/img/host.webp" alt="">
+          <div class="nchp-pre-q">What’s your go-to glow product?</div>
+        </div></div></div></div>
+        <div class="nchp-hero-cap">
+          <p><span class="nchp-ics" aria-hidden="true"><svg role="img" aria-label="Facebook" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M13.4 19.5v-6h2l.3-2.4h-2.3V9.6c0-.7.2-1.2 1.2-1.2h1.2V6.3c-.2 0-1-.1-1.8-.1-1.8 0-3 1.1-3 3.1v1.8H9v2.4h2v6z" fill="#192B3D"/></svg><svg role="img" aria-label="Instagram" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6.5" fill="#fff"/><rect x="6" y="6" width="12" height="12" rx="3.8" fill="none" stroke="#192B3D" stroke-width="1.8"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="#192B3D" stroke-width="1.8"/></svg><svg role="img" aria-label="Your website" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff"/><g fill="none" stroke="#192B3D" stroke-width="1.4"><circle cx="12" cy="12" r="6.5"/><path d="M5.5 12h13M12 5.5c2 2 2.8 4.2 2.8 6.5S14 16.5 12 18.5M12 5.5C10 7.5 9.2 9.7 9.2 12s.8 4.5 2.8 6.5"/></g></svg></span>One stream, three channels</p>
+        </div>
+      </div>
