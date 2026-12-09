@@ -115,6 +115,7 @@ export function createResults(mount, o) {
       if (f) {
         clearInterval(t);
         f.value = email;
+        formBox.classList.add("ncc-email-filled");
         ["input", "change", "blur"].forEach((n) => f.dispatchEvent(new Event(n, { bubbles: true })));
       } else if (++tries > 80) clearInterval(t);
     }, 100);
