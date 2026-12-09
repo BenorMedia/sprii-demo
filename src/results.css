@@ -121,7 +121,8 @@
 /* 1. Everything centred; block under the line 55% wide; input text 1.3em */
 .nc-res .nc-res__in{text-align:center}
 .nc-res .nc-res__head,.nc-res .nc-res__step1,.nc-res .nc-res__step2{width:55%;margin-left:auto;margin-right:auto}
-.nc-res .nc-res__checks,.nc-res .nc-res__brands{justify-content:center}
+/* Higher specificity than the site's .nc-wrap.ncc-horizontal.ncc-align_center{justify-content:flex-start} (0,3,0) */
+.nc-res .nc-res__step1 .nc-res__checks.nc-wrap,.nc-res .nc-res__step1 .nc-res__brands.nc-wrap{justify-content:center}
 .nc-res .nc-res__input{font-size:1.3em;text-align:left}
 
 /* 2. Step 2 in the dark format of sprii.io/see-your-brand-in-sprii (card = nc-card_download + ncc-course-form_next) */
